@@ -1,0 +1,42 @@
+name: Build Tweak
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    env:
+      THEOS: ${{ github.workspace }}/theos
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: brew install ldid dpkg xz
+
+      - name: Set up Theos
+        run: |
+          git clone --depth 1 --recursive https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.tar.gz -o /tmp/sdks.tar.gz
+          tar -xzf /tmp/sdks.tar.gz -C /tmp
+          cp -R /tmp/sdks-master/iPhoneOS16.5.sdk "$THEOS/sdks/"
+          ls "$THEOS/sdks"
+
+      - name: Build package
+        run: make package FINALPACKAGE=1 -j"$(sysctl -n hw.ncpu)"
+
+      - name: Show package
+        run: ls -lah packages/
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: CornerRound-deb
+          path: packages/*.deb
+          if-no-files-found: error
+          retention-days: 30

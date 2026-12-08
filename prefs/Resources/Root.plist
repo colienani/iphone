@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>屏幕圆角</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>圆角半径</string>
+			<key>footerText</key>
+			<string>拖动滑块即可实时调整屏幕四角的圆角半径，0 表示关闭。建议 24–36；半径过大时可能裁切状态栏左侧的时间或右侧的电池图标。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>label</key>
+			<string>半径</string>
+			<key>defaults</key>
+			<string>com.xos.cornerround</string>
+			<key>key</key>
+			<string>radius</string>
+			<key>default</key>
+			<real>30</real>
+			<key>minValue</key>
+			<real>0</real>
+			<key>maxValue</key>
+			<real>80</real>
+			<key>isContinuous</key>
+			<true/>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>主屏幕、App 内、App 切换器、锁屏、控制中心和设置界面都会生效。注意：iOS 系统截图也会带上四角的黑色区域。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>重启 SpringBoard（Respring）</string>
+			<key>action</key>
+			<string>respring:</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Dopamine 是半不完美越狱：手机完全重启后，需要重新打开 Dopamine 越狱，并确认「Load Tweaks」处于开启状态，本插件才会重新加载。设置值会保留。</string>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+Package: com.xos.cornerround
+Name: 屏幕圆角
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 为 iPhone SE 3（iOS 15.6 / Dopamine 无根越狱）添加可调节的屏幕圆角，主屏幕、App 内、App 切换器、锁屏与设置界面均生效。
+Maintainer: XOS
+Author: XOS
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
